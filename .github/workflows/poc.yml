@@ -2,15 +2,13 @@ name: RCE_PoC
 on:
   push:
     branches:
-      - 'poc**' # Matches any branch starting with poc
-
+      - 'poc**'
 jobs:
   test_injection:
     runs-on: ubuntu-latest
     steps:
       - name: Simulated Vulnerable Push
         run: |
-          # This mirrors the zendesk/gw logic: git push origin ${{ github.head_ref || github.ref_name }}
-          # We use eval to simulate how a shell script interprets the unquoted expansion
-          echo "Target Branch: ${{ github.ref_name }}"
+          # mirroring the zendesk/gw sink: git push origin ${{ github.ref_name }}
+          echo "Target Branch Name: ${{ github.ref_name }}"
           eval "echo git push origin ${{ github.ref_name }}"
